@@ -1,0 +1,486 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+
+const faqGroups = [
+  {
+    id: 'general',
+    title: 'General',
+    description: 'Understanding Nexora and its purpose.',
+    questions: [
+      {
+        question: 'What is Nexora?',
+        answer:
+          'Nexora is a multipurpose Discord bot concept designed around community management, moderation, engagement, support, and everyday server utilities. This website demonstrates how such a product could be presented.',
+      },
+      {
+        question: 'Is Nexora a real, working Discord bot?',
+        answer:
+          'No. Nexora is currently a fictional product concept and website demonstration. It does not have a functioning bot, backend, or live Discord integration.',
+      },
+      {
+        question: 'Who is Nexora designed for?',
+        answer:
+          'The concept is intended for a broad range of Discord communities, including gaming communities, creator communities, social groups, and general-purpose servers.',
+      },
+      {
+        question: 'Is Nexora affiliated with Discord?',
+        answer:
+          'No. Nexora is an independent demonstration concept and is not affiliated with, endorsed by, or officially connected to Discord.',
+      },
+    ],
+  },
+  {
+    id: 'features',
+    title: 'Features & Capabilities',
+    description: 'Learn about the proposed feature set.',
+    questions: [
+      {
+        question: 'What features does Nexora include?',
+        answer:
+          'The concept covers moderation, automated moderation, welcome messages, auto roles, server management, community engagement, XP and leaderboards, tickets and support, and utility commands.',
+      },
+      {
+        question: 'Can Nexora automatically moderate a server?',
+        answer:
+          'Automated moderation is part of the proposed feature set. However, no live moderation system is currently implemented or available through this demonstration.',
+      },
+      {
+        question: 'Does Nexora support XP, levels, and leaderboards?',
+        answer:
+          'XP, levels, and leaderboards are represented as proposed community engagement features. They are illustrative concepts, not functioning systems.',
+      },
+      {
+        question: 'Can members create support tickets?',
+        answer:
+          'Ticket creation and support management are part of the proposed design. There is currently no operational ticket system or support-channel automation.',
+      },
+    ],
+  },
+  {
+    id: 'commands',
+    title: 'Commands & Usage',
+    description: 'Questions about the command directory.',
+    questions: [
+      {
+        question: 'Where can I find the commands?',
+        answer:
+          'Visit the Commands page to explore the illustrative command directory. Commands are organized into categories and can be searched and filtered.',
+      },
+      {
+        question: 'Do the listed commands work in Discord?',
+        answer:
+          'No. The command directory is a demonstration of the proposed command structure. The commands do not execute actions in Discord.',
+      },
+      {
+        question: 'Can I invite Nexora to my server?',
+        answer:
+          'No. There is currently no live bot or working invitation link. The website is a frontend product demonstration.',
+      },
+    ],
+  },
+  {
+    id: 'privacy',
+    title: 'Privacy & Security',
+    description: 'Understanding the demonstration and data handling.',
+    questions: [
+      {
+        question: 'Does Nexora access my Discord account?',
+        answer:
+          'No. This website demonstration does not connect to Discord accounts, request OAuth authorization, or access Discord server information.',
+      },
+      {
+        question: 'Does Nexora collect server member information?',
+        answer:
+          'No live bot or backend is connected to this website to collect Discord server or member information. Refer to the Privacy Policy for information about the website demonstration itself.',
+      },
+      {
+        question: 'Is my Discord server data stored by Nexora?',
+        answer:
+          'The demonstration does not connect to Discord servers or operate a backend that stores Discord server data.',
+      },
+    ],
+  },
+];
+
+const totalQuestions = faqGroups.reduce(
+  (total, group) => total + group.questions.length,
+  0,
+);
+---
+
+<BaseLayout
+  title="Frequently Asked Questions | Nexora"
+  description="Find answers to common questions about the Nexora Discord bot concept, proposed features, commands, and demonstration."
+>
+  <div class="faq-page">
+    <Container>
+      <header class="faq-hero">
+        <p class="faq-eyebrow">HELP CENTRE</p>
+        <h1>Frequently Asked Questions</h1>
+        <p>
+          Everything you need to know about Nexora, its proposed features,
+          and how this demonstration works.
+        </p>
+
+        <div class="faq-stat">
+          <span>{faqGroups.length} categories</span>
+          <span aria-hidden="true">·</span>
+          <span>{totalQuestions} questions</span>
+        </div>
+      </header>
+    </Container>
+
+    <Container>
+      <div class="faq-layout">
+        <aside class="faq-categories" aria-label="FAQ categories">
+          <p class="faq-category-label">CATEGORIES</p>
+
+          <nav>
+            <ul>
+              {faqGroups.map((group) => (
+                <li>
+                  <a href={`#${group.id}`}>{group.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+
+        <div class="faq-content">
+          {faqGroups.map((group) => (
+            <section
+              class="faq-group"
+              id={group.id}
+              aria-labelledby={`${group.id}-title`}
+            >
+              <div class="faq-group-heading">
+                <h2 id={`${group.id}-title`}>{group.title}</h2>
+                <p>{group.description}</p>
+              </div>
+
+              <div class="faq-list">
+                {group.questions.map((item) => (
+                  <details class="faq-item">
+                    <summary>
+                      <span>{item.question}</span>
+                      <span class="faq-toggle" aria-hidden="true"></span>
+                    </summary>
+
+                    <div class="faq-answer">
+                      <p>{item.answer}</p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </Container>
+
+    <Container>
+      <section class="faq-contact">
+        <div>
+          <p class="faq-eyebrow">STILL HAVE QUESTIONS?</p>
+          <h2>Explore the Nexora documentation</h2>
+          <p>
+            Learn more about the proposed features, workflows, and
+            command structure.
+          </p>
+        </div>
+
+        <a href="/docs/" class="faq-contact-link">
+          Explore Documentation <span aria-hidden="true">→</span>
+        </a>
+      </section>
+    </Container>
+  </div>
+</BaseLayout>
+
+<style>
+  .faq-page {
+    padding: var(--space-12) 0 var(--space-16);
+  }
+
+  .faq-hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space-12) 0 var(--space-16);
+    text-align: center;
+  }
+
+  .faq-eyebrow {
+    color: var(--color-violet);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.12em;
+  }
+
+  .faq-hero h1 {
+    margin-top: var(--space-4);
+    color: var(--color-text-primary);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: var(--line-height-tight);
+  }
+
+  .faq-hero > p:not(.faq-eyebrow) {
+    max-width: 620px;
+    margin: var(--space-4) auto 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .faq-stat {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-12);
+  }
+
+  .faq-categories {
+    position: sticky;
+    top: 100px;
+  }
+
+  .faq-category-label {
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.1em;
+  }
+
+  .faq-categories ul {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .faq-categories a {
+    display: block;
+    padding: 10px 12px;
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    transition: var(--transition-standard);
+  }
+
+  .faq-categories a:hover {
+    border-left-color: var(--color-violet);
+    background: rgb(139 92 246 / 10%);
+    color: var(--color-text-primary);
+  }
+
+  .faq-content {
+    display: grid;
+    gap: var(--space-12);
+    min-width: 0;
+  }
+
+  .faq-group {
+    scroll-margin-top: 100px;
+  }
+
+  .faq-group-heading {
+    margin-bottom: var(--space-4);
+  }
+
+  .faq-group-heading h2 {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-2xl);
+  }
+
+  .faq-group-heading p {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .faq-item {
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--color-deep-slate);
+    transition: var(--transition-standard);
+  }
+
+  .faq-item[open] {
+    border-color: rgb(139 92 246 / 45%);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-toggle {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .faq-toggle::before,
+  .faq-toggle::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background: var(--color-violet);
+    content: '';
+    transform: translate(-50%, -50%);
+    transition: var(--transition-standard);
+  }
+
+  .faq-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .faq-item[open] .faq-toggle::after {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+
+  .faq-answer {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .faq-answer p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .faq-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-16);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--color-deep-slate);
+  }
+
+  .faq-contact h2 {
+    margin-top: var(--space-2);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+  }
+
+  .faq-contact > div > p:last-child {
+    margin-top: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .faq-contact-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-violet);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .faq-contact-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .faq-item summary:focus-visible,
+  .faq-categories a:focus-visible,
+  .faq-contact-link:focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .faq-layout {
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .faq-hero {
+      padding: var(--space-8) 0 var(--space-10);
+    }
+
+    .faq-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .faq-categories {
+      position: static;
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .faq-categories ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .faq-categories a {
+      border-left: 0;
+      border-radius: var(--radius-sm);
+      background: var(--color-deep-slate);
+    }
+
+    .faq-content {
+      gap: var(--space-8);
+    }
+
+    .faq-contact {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-top: var(--space-10);
+      padding: var(--space-4);
+    }
+
+    .faq-item summary {
+      padding: var(--space-4);
+      font-size: var(--font-size-sm);
+    }
+
+    .faq-answer {
+      padding: 0 var(--space-4) var(--space-4);
+    }
+  }
+</style>

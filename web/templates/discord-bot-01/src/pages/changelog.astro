@@ -1,0 +1,537 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+
+const releases = [
+  {
+    version: '1.0.0',
+    date: 'November 29, 2026',
+    title: 'Nexora Website Concept',
+    status: 'Concept milestone',
+    description:
+      'The first complete presentation of the Nexora multipurpose Discord bot concept.',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Introduced the Nexora brand identity and premium dark visual system.',
+      },
+      {
+        type: 'Added',
+        text: 'Created the homepage and feature overview covering nine proposed feature categories.',
+      },
+      {
+        type: 'Added',
+        text: 'Introduced the searchable command directory with category filtering.',
+      },
+      {
+        type: 'Added',
+        text: 'Created Getting Started and feature documentation pages.',
+      },
+      {
+        type: 'Added',
+        text: 'Introduced the FAQ and concept documentation experience.',
+      },
+      {
+        type: 'Improved',
+        text: 'Established responsive layouts and shared website components.',
+      },
+    ],
+  },
+  {
+    version: '0.3.0',
+    date: 'November 2026',
+    title: 'Documentation Experience',
+    status: 'Design milestone',
+    description:
+      'Established the documentation structure and introductory experience for the Nexora concept.',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Created the Getting Started guide and documentation overview.',
+      },
+      {
+        type: 'Added',
+        text: 'Introduced reusable documentation navigation and callout components.',
+      },
+      {
+        type: 'Improved',
+        text: 'Organized proposed feature workflows into dedicated documentation sections.',
+      },
+    ],
+  },
+  {
+    version: '0.2.0',
+    date: 'November 2026',
+    title: 'Core Website Experience',
+    status: 'Design milestone',
+    description:
+      'Expanded the website with feature discovery and an illustrative command directory.',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Created the detailed Features page.',
+      },
+      {
+        type: 'Added',
+        text: 'Introduced a searchable and filterable command directory.',
+      },
+      {
+        type: 'Improved',
+        text: 'Refined shared components and responsive page layouts.',
+      },
+    ],
+  },
+  {
+    version: '0.1.0',
+    date: 'November 2026',
+    title: 'Project Foundation',
+    status: 'Initial concept',
+    description:
+      'Established the project foundation, product direction, and visual identity.',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Defined the Nexora product concept and target audience.',
+      },
+      {
+        type: 'Added',
+        text: 'Established the brand identity, color palette, and design system.',
+      },
+      {
+        type: 'Added',
+        text: 'Initialized the Astro website project and shared layout.',
+      },
+      {
+        type: 'Added',
+        text: 'Created the initial homepage experience.',
+      },
+    ],
+  },
+];
+
+const changeTypes = {
+  Added: 'added',
+  Improved: 'improved',
+  Fixed: 'fixed',
+};
+---
+
+<BaseLayout
+  title="Changelog | Nexora"
+  description="Explore the design milestones and website development history of the Nexora Discord bot concept."
+>
+  <div class="changelog-page">
+    <Container>
+      <header class="changelog-hero">
+        <p class="changelog-eyebrow">PROJECT UPDATES</p>
+        <h1>Changelog</h1>
+        <p>
+          Follow the evolution of Nexora, from its initial concept to
+          its website and documentation experience.
+        </p>
+
+        <div class="changelog-summary">
+          <span>{releases.length} concept milestones</span>
+          <span aria-hidden="true">·</span>
+          <span>November 2026</span>
+        </div>
+      </header>
+    </Container>
+
+    <Container>
+      <div class="changelog-notice">
+        <span class="notice-indicator" aria-hidden="true">i</span>
+        <div>
+          <strong>About these updates</strong>
+          <p>
+            This timeline documents fictional product-design and website
+            development milestones. It does not represent actual bot
+            releases, deployments, or working Discord functionality.
+          </p>
+        </div>
+      </div>
+
+      <section class="release-history" aria-label="Concept milestone history">
+        {releases.map((release, index) => (
+          <article class="release-entry">
+            <div class="release-marker" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <div class="release-card">
+              <div class="release-meta">
+                <span class="release-version">v{release.version}</span>
+                <span class="release-status">{release.status}</span>
+                <time>{release.date}</time>
+              </div>
+
+              <h2>{release.title}</h2>
+              <p class="release-description">{release.description}</p>
+
+              <div class="release-divider"></div>
+
+              <ul class="release-changes">
+                {release.changes.map((change) => (
+                  <li>
+                    <span class:list={['change-label', `change-${changeTypes[change.type]}`]}>
+                      {change.type}
+                    </span>
+                    <span>{change.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section class="changelog-footer">
+        <p class="changelog-eyebrow">KEEP EXPLORING</p>
+        <h2>Discover what Nexora is designed to be.</h2>
+        <p>
+          Explore the proposed capabilities and workflows behind the
+          Nexora community management concept.
+        </p>
+
+        <div class="changelog-actions">
+          <a href="/features/" class="changelog-primary-link">
+            Explore Features <span aria-hidden="true">→</span>
+          </a>
+          <a href="/docs/" class="changelog-secondary-link">
+            Read Documentation
+          </a>
+        </div>
+      </section>
+    </Container>
+  </div>
+</BaseLayout>
+
+<style>
+  .changelog-page {
+    padding: var(--space-12) 0 var(--space-16);
+  }
+
+  .changelog-hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space-12) 0 var(--space-8);
+    text-align: center;
+  }
+
+  .changelog-eyebrow {
+    color: var(--color-violet);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.12em;
+  }
+
+  .changelog-hero h1 {
+    margin-top: var(--space-4);
+    color: var(--color-text-primary);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: var(--line-height-tight);
+  }
+
+  .changelog-hero > p:not(.changelog-eyebrow) {
+    max-width: 620px;
+    margin: var(--space-4) auto 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .changelog-summary {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .changelog-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-subtle);
+    border-left: 3px solid var(--color-violet);
+    border-radius: var(--radius-lg);
+    background: var(--color-deep-slate);
+  }
+
+  .notice-indicator {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    place-items: center;
+    border-radius: var(--radius-full);
+    background: rgb(139 92 246 / 15%);
+    color: var(--color-violet);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .changelog-notice strong {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+  }
+
+  .changelog-notice p {
+    margin-top: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .release-history {
+    position: relative;
+    display: grid;
+    gap: var(--space-8);
+    padding-left: 34px;
+  }
+
+  .release-history::before {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 9px;
+    width: 1px;
+    background: var(--color-border);
+    content: '';
+  }
+
+  .release-entry {
+    position: relative;
+    min-width: 0;
+  }
+
+  .release-marker {
+    position: absolute;
+    top: 26px;
+    left: -34px;
+    display: grid;
+    width: 19px;
+    height: 19px;
+    place-items: center;
+    border: 1px solid var(--color-violet);
+    border-radius: var(--radius-full);
+    background: var(--color-midnight);
+  }
+
+  .release-marker span {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background: var(--color-violet);
+  }
+
+  .release-card {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--color-deep-slate);
+  }
+
+  .release-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .release-version {
+    padding: 5px 10px;
+    border: 1px solid rgb(139 92 246 / 35%);
+    border-radius: var(--radius-full);
+    background: rgb(139 92 246 / 12%);
+    color: var(--color-violet);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .release-status {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .release-meta time {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .release-card h2 {
+    margin-top: var(--space-4);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+  }
+
+  .release-description {
+    margin-top: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .release-divider {
+    height: 1px;
+    margin: var(--space-4) 0;
+    background: var(--color-border-subtle);
+  }
+
+  .release-changes {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .release-changes li {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .change-label {
+    display: inline-flex;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .change-added {
+    background: rgb(34 197 94 / 12%);
+    color: var(--color-success);
+  }
+
+  .change-improved {
+    background: rgb(56 189 248 / 12%);
+    color: var(--color-info);
+  }
+
+  .change-fixed {
+    background: rgb(245 158 11 / 12%);
+    color: var(--color-warning);
+  }
+
+  .changelog-footer {
+    margin-top: var(--space-16);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--color-deep-slate);
+    text-align: center;
+  }
+
+  .changelog-footer h2 {
+    margin-top: var(--space-3);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-2xl);
+  }
+
+  .changelog-footer > p:not(.changelog-eyebrow) {
+    max-width: 580px;
+    margin: var(--space-3) auto 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .changelog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .changelog-primary-link,
+  .changelog-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    transition: var(--transition-standard);
+  }
+
+  .changelog-primary-link {
+    border-color: transparent;
+    background: var(--color-violet);
+    color: var(--color-text-inverse);
+  }
+
+  .changelog-primary-link:hover {
+    background: var(--color-blue);
+  }
+
+  .changelog-secondary-link {
+    color: var(--color-text-primary);
+  }
+
+  .changelog-secondary-link:hover {
+    border-color: var(--color-violet);
+    background: var(--color-surface);
+  }
+
+  .changelog-actions a:focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .changelog-hero {
+      padding: var(--space-8) 0;
+    }
+
+    .release-history {
+      gap: var(--space-6);
+      padding-left: 27px;
+    }
+
+    .release-marker {
+      left: -27px;
+    }
+
+    .release-card {
+      padding: var(--space-4);
+    }
+
+    .release-meta time {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .release-changes li {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .change-label {
+      justify-self: start;
+    }
+
+    .changelog-footer {
+      padding: var(--space-4);
+    }
+
+    .changelog-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+</style>
