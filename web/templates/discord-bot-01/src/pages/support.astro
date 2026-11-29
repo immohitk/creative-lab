@@ -1,0 +1,1034 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+
+const resources = [
+  {
+    number: '01',
+    category: 'LEARN',
+    title: 'Documentation',
+    description: 'Understand Nexora’s proposed features, systems and community workflows.',
+    link: '/docs/',
+    action: 'Explore documentation',
+    symbol: 'D',
+  },
+  {
+    number: '02',
+    category: 'ANSWERS',
+    title: 'Frequently Asked Questions',
+    description: 'Find answers about the concept, its capabilities and current limitations.',
+    link: '/faq/',
+    action: 'Browse questions',
+    symbol: '?',
+  },
+  {
+    number: '03',
+    category: 'GET STARTED',
+    title: 'Getting Started',
+    description: 'Discover the proposed setup journey and the ideas behind Nexora.',
+    link: '/getting-started/',
+    action: 'Read the guide',
+    symbol: 'G',
+  },
+  {
+    number: '04',
+    category: 'REFERENCE',
+    title: 'Command Directory',
+    description: 'Explore the illustrative commands and their different categories.',
+    link: '/commands/',
+    action: 'View commands',
+    symbol: '/',
+  },
+];
+
+const troubleshooting = [
+  {
+    number: '01',
+    title: 'The bot is not responding to commands.',
+    description: 'Nexora is currently a website demonstration. There is no working Discord bot, so commands cannot be executed.',
+    tag: 'BOT AVAILABILITY',
+  },
+  {
+    number: '02',
+    title: 'I cannot invite Nexora to my server.',
+    description: 'A live invitation is not available. The website does not provide Discord OAuth or bot installation.',
+    tag: 'INSTALLATION',
+  },
+  {
+    number: '03',
+    title: 'A feature or workflow is not working.',
+    description: 'The feature descriptions and interface examples illustrate proposed functionality. They are not connected to a live backend.',
+    tag: 'FEATURES',
+  },
+  {
+    number: '04',
+    title: 'Where can I learn more about the project?',
+    description: 'Visit the documentation, Getting Started guide and FAQ pages to explore the concept in more detail.',
+    tag: 'DOCUMENTATION',
+  },
+];
+---
+
+<BaseLayout
+  title="Support Centre | Nexora"
+  description="Explore Nexora project resources, documentation, frequently asked questions, and troubleshooting guidance."
+>
+  <div class="support-page">
+    <Container>
+      <section class="support-hero">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            NEXORA HELP CENTRE
+          </div>
+
+          <h1>
+            Find your way.
+            <span>Understand Nexora.</span>
+          </h1>
+
+          <p>
+            Explore helpful resources, understand the proposed workflows,
+            and find your answers in one place.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/docs/" class="hero-primary">
+              Explore Documentation
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a href="/faq/" class="hero-secondary">
+              Browse FAQs
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Nexora support resources illustration">
+          <div class="visual-glow"></div>
+
+          <div class="visual-panel">
+            <div class="visual-panel-header">
+              <div class="visual-brand">
+                <span class="visual-logo">N</span>
+                <span>NEXORA SUPPORT</span>
+              </div>
+              <span class="visual-indicator"></span>
+            </div>
+
+            <div class="visual-heading">
+              <span>YOUR RESOURCE HUB</span>
+              <strong>Everything in one place.</strong>
+            </div>
+
+            <div class="visual-resource">
+              <span class="visual-resource-icon">D</span>
+              <span>
+                <strong>Documentation</strong>
+                <small>Explore the feature guides</small>
+              </span>
+              <span class="visual-arrow">↗</span>
+            </div>
+
+            <div class="visual-resource">
+              <span class="visual-resource-icon">?</span>
+              <span>
+                <strong>Help & Answers</strong>
+                <small>Find common answers</small>
+              </span>
+              <span class="visual-arrow">↗</span>
+            </div>
+
+            <div class="visual-resource">
+              <span class="visual-resource-icon">/</span>
+              <span>
+                <strong>Command Reference</strong>
+                <small>Browse command concepts</small>
+              </span>
+              <span class="visual-arrow">↗</span>
+            </div>
+
+            <div class="visual-panel-footer">
+              <span class="visual-footer-dot"></span>
+              Concept resource centre
+            </div>
+          </div>
+
+          <div class="visual-decoration visual-decoration-one"></div>
+          <div class="visual-decoration visual-decoration-two"></div>
+        </div>
+      </section>
+    </Container>
+
+    <Container>
+      <section class="availability-panel">
+        <div class="availability-icon" aria-hidden="true">i</div>
+
+        <div class="availability-copy">
+          <div class="availability-heading">
+            <h2>About Nexora support</h2>
+            <span class="concept-label">CONCEPT PROJECT</span>
+          </div>
+
+          <p>
+            Nexora is currently a fictional product and website demonstration.
+            There is no live bot, operational support team, ticketing backend,
+            or active technical support service.
+          </p>
+        </div>
+      </section>
+    </Container>
+
+    <Container>
+      <section class="resource-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">FIND WHAT YOU NEED</p>
+            <h2>Explore our resources<span>.</span></h2>
+            <p>
+              Everything you need to understand the Nexora concept,
+              organized into dedicated resources.
+            </p>
+          </div>
+
+          <span class="section-count">04 RESOURCES</span>
+        </div>
+
+        <div class="resource-grid">
+          {resources.map((resource) => (
+            <a href={resource.link} class="resource-card">
+              <div class="resource-card-top">
+                <span class="resource-icon">{resource.symbol}</span>
+                <span class="resource-number">{resource.number}</span>
+              </div>
+
+              <div class="resource-card-content">
+                <span class="resource-category">{resource.category}</span>
+                <h3>{resource.title}</h3>
+                <p>{resource.description}</p>
+              </div>
+
+              <div class="resource-card-bottom">
+                <span>{resource.action}</span>
+                <span class="resource-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </Container>
+
+    <Container>
+      <section class="troubleshooting-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">QUICK ASSISTANCE</p>
+            <h2>Common questions<span>.</span></h2>
+            <p>
+              Some things you might encounter while exploring
+              this demonstration.
+            </p>
+          </div>
+
+          <a href="/faq/" class="all-questions-link">
+            View all FAQs <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="troubleshooting-grid">
+          {troubleshooting.map((item) => (
+            <article class="troubleshooting-card">
+              <div class="troubleshooting-top">
+                <span class="troubleshooting-number">{item.number}</span>
+                <span class="troubleshooting-tag">{item.tag}</span>
+              </div>
+
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </Container>
+
+    <Container>
+      <section class="support-cta">
+        <div class="cta-decoration cta-decoration-one"></div>
+        <div class="cta-decoration cta-decoration-two"></div>
+
+        <div class="cta-content">
+          <p class="section-eyebrow">CONTINUE EXPLORING</p>
+          <h2>Better communities start with <span>better tools.</span></h2>
+          <p>
+            Discover the proposed features and ideas that shape
+            the Nexora community management experience.
+          </p>
+
+          <a href="/features/" class="cta-button">
+            Discover Nexora Features
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="cta-monogram" aria-hidden="true">N</div>
+      </section>
+    </Container>
+  </div>
+</BaseLayout>
+
+<style>
+  .support-page {
+    padding: var(--space-8) 0 var(--space-16);
+    overflow: hidden;
+  }
+
+  /* Hero */
+
+  .support-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-16) 0;
+  }
+
+  .hero-copy {
+    max-width: 610px;
+  }
+
+  .hero-eyebrow,
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-violet);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.13em;
+  }
+
+  .eyebrow-line {
+    width: 25px;
+    height: 2px;
+    background: var(--color-violet);
+  }
+
+  .hero-copy h1 {
+    margin-top: var(--space-6);
+    color: var(--color-text-primary);
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-copy h1 span {
+    display: block;
+    color: var(--color-violet);
+  }
+
+  .hero-copy > p {
+    max-width: 490px;
+    margin-top: var(--space-6);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    transition: var(--transition-standard);
+  }
+
+  .hero-primary {
+    border-color: transparent;
+    background: var(--color-violet);
+    color: var(--color-text-inverse);
+  }
+
+  .hero-primary:hover {
+    background: var(--color-blue);
+    transform: translateY(-2px);
+  }
+
+  .hero-secondary {
+    color: var(--color-text-primary);
+  }
+
+  .hero-secondary:hover {
+    border-color: var(--color-violet);
+    background: var(--color-deep-slate);
+  }
+
+  /* Hero illustration */
+
+  .hero-visual {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: 390px;
+    place-items: center;
+  }
+
+  .visual-glow {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: rgb(139 92 246 / 12%);
+    filter: blur(65px);
+  }
+
+  .visual-panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(145deg, #17213a, #0e172b);
+    box-shadow: 0 25px 70px rgb(0 0 0 / 25%);
+  }
+
+  .visual-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .visual-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+  }
+
+  .visual-logo {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid var(--color-violet);
+    border-radius: var(--radius-sm);
+    color: var(--color-violet);
+    font-size: var(--font-size-base);
+  }
+
+  .visual-indicator,
+  .visual-footer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--color-violet);
+  }
+
+  .visual-heading {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-6) 0;
+  }
+
+  .visual-heading > span {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+  }
+
+  .visual-heading strong {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+  }
+
+  .visual-resource {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 2%);
+  }
+
+  .visual-resource-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    background: rgb(139 92 246 / 13%);
+    color: var(--color-violet);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .visual-resource > span:nth-child(2) {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .visual-resource strong {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+  }
+
+  .visual-resource small {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .visual-arrow {
+    margin-left: auto;
+    color: var(--color-violet);
+  }
+
+  .visual-panel-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .visual-footer-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .visual-decoration {
+    position: absolute;
+    border: 1px solid rgb(139 92 246 / 20%);
+    border-radius: var(--radius-xl);
+    transform: rotate(-12deg);
+  }
+
+  .visual-decoration-one {
+    inset: 12% 5% 10% 12%;
+  }
+
+  .visual-decoration-two {
+    inset: 7% 10% 15% 7%;
+    border-color: rgb(59 130 246 / 15%);
+    transform: rotate(8deg);
+  }
+
+  /* Availability notice */
+
+  .availability-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: 1px solid rgb(139 92 246 / 25%);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(110deg, rgb(139 92 246 / 10%), var(--color-deep-slate) 65%);
+  }
+
+  .availability-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border: 1px solid rgb(139 92 246 / 30%);
+    border-radius: var(--radius-md);
+    background: rgb(139 92 246 / 13%);
+    color: var(--color-violet);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .availability-copy {
+    min-width: 0;
+  }
+
+  .availability-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .availability-heading h2 {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+  }
+
+  .concept-label {
+    padding: 4px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-violet);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+  }
+
+  .availability-copy > p {
+    margin-top: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* Shared section heading */
+
+  .resource-section,
+  .troubleshooting-section {
+    margin-top: var(--space-16);
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .section-heading h2 {
+    margin-top: var(--space-3);
+    color: var(--color-text-primary);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    letter-spacing: -0.025em;
+  }
+
+  .section-heading h2 > span {
+    color: var(--color-violet);
+  }
+
+  .section-heading > div > p:last-child {
+    max-width: 600px;
+    margin-top: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .section-count {
+    flex: 0 0 auto;
+    padding-bottom: 4px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+  }
+
+  /* Resource cards */
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .resource-card {
+    display: flex;
+    min-width: 0;
+    min-height: 245px;
+    flex-direction: column;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(145deg, #121d33, var(--color-deep-slate));
+    transition: var(--transition-standard);
+  }
+
+  .resource-card:hover {
+    border-color: var(--color-violet);
+    background: var(--color-surface);
+    transform: translateY(-3px);
+  }
+
+  .resource-card-top,
+  .resource-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .resource-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgb(139 92 246 / 25%);
+    border-radius: var(--radius-md);
+    background: rgb(139 92 246 / 12%);
+    color: var(--color-violet);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .resource-number {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .resource-card-content {
+    margin-top: var(--space-6);
+  }
+
+  .resource-category {
+    color: var(--color-violet);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.12em;
+  }
+
+  .resource-card h3 {
+    margin-top: var(--space-2);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+  }
+
+  .resource-card-content > p {
+    max-width: 440px;
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .resource-card-bottom {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .resource-arrow {
+    color: var(--color-violet);
+    font-size: var(--font-size-lg);
+    transition: transform var(--duration-fast) var(--easing-standard);
+  }
+
+  .resource-card:hover .resource-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  /* Troubleshooting */
+
+  .all-questions-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-violet);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .all-questions-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .troubleshooting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .troubleshooting-card {
+    min-width: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--color-deep-slate);
+    transition: var(--transition-standard);
+  }
+
+  .troubleshooting-card:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .troubleshooting-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .troubleshooting-number {
+    color: var(--color-violet);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .troubleshooting-tag {
+    padding: 5px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.07em;
+  }
+
+  .troubleshooting-card h3 {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+  }
+
+  .troubleshooting-card > p {
+    margin-top: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* Final CTA */
+
+  .support-cta {
+    position: relative;
+    display: grid;
+    min-height: 300px;
+    align-items: center;
+    overflow: hidden;
+    margin-top: var(--space-16);
+    padding: var(--space-8);
+    border: 1px solid rgb(139 92 246 / 30%);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(115deg, #171b38, #111a2e 65%, #10213b);
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+  }
+
+  .cta-content h2 {
+    margin-top: var(--space-3);
+    color: var(--color-text-primary);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.03em;
+  }
+
+  .cta-content h2 span {
+    color: var(--color-violet);
+  }
+
+  .cta-content > p:not(.section-eyebrow) {
+    max-width: 540px;
+    margin-top: var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .cta-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-violet);
+    color: var(--color-text-inverse);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    transition: var(--transition-standard);
+  }
+
+  .cta-button:hover {
+    background: var(--color-blue);
+    transform: translateY(-2px);
+  }
+
+  .cta-monogram {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    color: rgb(139 92 246 / 8%);
+    font-size: clamp(12rem, 24vw, 21rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1;
+    transform: translateY(-50%);
+    user-select: none;
+  }
+
+  .cta-decoration {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgb(139 92 246 / 12%);
+    border-radius: 50%;
+  }
+
+  .cta-decoration-one {
+    top: -210px;
+    right: -50px;
+  }
+
+  .cta-decoration-two {
+    right: 90px;
+    bottom: -260px;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 900px) {
+    .support-hero {
+      gap: var(--space-6);
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+    }
+
+    .visual-panel {
+      padding: var(--space-4);
+    }
+
+    .resource-card,
+    .troubleshooting-card {
+      padding: var(--space-4);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .support-page {
+      padding-top: var(--space-4);
+    }
+
+    .support-hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      padding: var(--space-8) 0;
+    }
+
+    .hero-copy {
+      max-width: none;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.6rem, 10vw, 3.5rem);
+    }
+
+    .hero-visual {
+      min-height: 340px;
+    }
+
+    .visual-panel {
+      max-width: 440px;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .section-count {
+      padding: 0;
+    }
+
+    .resource-section,
+    .troubleshooting-section {
+      margin-top: var(--space-12);
+    }
+
+    .resource-grid,
+    .troubleshooting-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .resource-card {
+      min-height: 215px;
+      padding: var(--space-4);
+    }
+
+    .troubleshooting-card {
+      padding: var(--space-4);
+    }
+
+    .support-cta {
+      min-height: 280px;
+      margin-top: var(--space-12);
+      padding: var(--space-6);
+    }
+
+    .cta-monogram {
+      right: -8%;
+      top: 12%;
+      font-size: 12rem;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+      width: 100%;
+    }
+
+    .availability-panel {
+      padding: var(--space-4);
+    }
+
+    .availability-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .support-cta {
+      padding: var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .support-page *,
+    .support-page *::before,
+    .support-page *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  .support-page a:focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 4px;
+  }
+</style>

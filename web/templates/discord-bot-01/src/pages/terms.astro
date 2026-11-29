@@ -1,0 +1,778 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+
+const sections = [
+  {
+    id: 'acceptance',
+    number: '01',
+    title: 'Acceptance of Terms',
+    paragraphs: [
+      'By accessing or browsing the Nexora website, you acknowledge that you have read and understood these Terms of Service.',
+      'If you do not agree with these terms, you should discontinue use of this website demonstration.'
+    ]
+  },
+  {
+    id: 'project-scope',
+    number: '02',
+    title: 'Project Scope and Demonstration',
+    paragraphs: [
+      'Nexora is a fictional multipurpose Discord bot concept and a Creative Lab website demonstration. It showcases a proposed product identity, feature descriptions, interface concepts, and documentation.',
+      'Nexora is not currently an operational Discord bot or a live software service. No actual bot installation, account registration, server management, moderation, ticket processing, or automated community operations are provided.',
+      'Any dashboards, command examples, statistics, feature descriptions, and interface elements displayed on this website are illustrative unless explicitly stated otherwise.'
+    ]
+  },
+  {
+    id: 'eligibility',
+    number: '03',
+    title: 'Access and Eligibility',
+    paragraphs: [
+      'This website is a publicly viewable project demonstration. You are responsible for ensuring that your access and use comply with the laws and regulations applicable to you.',
+      'Access to this website does not grant access to a working Nexora bot, private dashboard, Discord integration, or any future product.'
+    ]
+  },
+  {
+    id: 'acceptable-use',
+    number: '04',
+    title: 'Acceptable Use',
+    paragraphs: [
+      'You agree not to misuse this website or intentionally interfere with its availability, security, or normal operation.',
+      'You must not attempt to gain unauthorized access to the website, its hosting environment, or any related systems.',
+      'You must not use the website to distribute malicious code, conduct unlawful activities, or misrepresent the demonstration as an operational service.'
+    ]
+  },
+  {
+    id: 'intellectual-property',
+    number: '05',
+    title: 'Intellectual Property',
+    paragraphs: [
+      'Unless otherwise indicated, the Nexora name, original branding, visual identity, website design, written content, and original project materials are presented as part of the Creative Lab demonstration.',
+      'You may not reproduce, redistribute, or commercially exploit original project materials in a way that implies ownership, authorization, or affiliation without appropriate permission.',
+      'Third-party names, trademarks, logos, and platform references remain the property of their respective owners.'
+    ]
+  },
+  {
+    id: 'third-party',
+    number: '06',
+    title: 'Third-Party Platforms and Links',
+    paragraphs: [
+      'This website may refer to Discord or provide links to external websites and services for informational purposes.',
+      'Discord and other third-party services are independently operated. Nexora is not endorsed by or affiliated with Discord unless an explicit statement says otherwise.',
+      'We do not control external websites, their availability, content, policies, or practices. Accessing them is at your own discretion and subject to their own terms.'
+    ]
+  },
+  {
+    id: 'availability',
+    number: '07',
+    title: 'Website Availability and Changes',
+    paragraphs: [
+      'The website is provided as a demonstration and may be updated, modified, temporarily unavailable, or discontinued without prior notice.',
+      'We do not guarantee uninterrupted access, error-free operation, compatibility with every device, or permanent availability of any page or resource.',
+      'Any future operational product or service may be governed by separate terms that accurately describe its actual functionality.'
+    ]
+  },
+  {
+    id: 'disclaimers',
+    number: '08',
+    title: 'Disclaimers',
+    paragraphs: [
+      'This website is provided on an “as is” and “as available” basis for demonstration and informational purposes.',
+      'No guarantee is made that proposed features, command examples, mock interfaces, or product descriptions will be implemented or made available as a real service.',
+      'Nothing on this website should be interpreted as a promise of future product availability, functionality, performance, or support.'
+    ]
+  },
+  {
+    id: 'liability',
+    number: '09',
+    title: 'Limitation of Liability',
+    paragraphs: [
+      'To the extent permitted by applicable law, the project creator is not responsible for indirect, incidental, special, or consequential losses arising from the use of, or inability to use, this website demonstration.',
+      'Nothing in these terms excludes or limits liability where such exclusion or limitation is not permitted under applicable law.'
+    ]
+  },
+  {
+    id: 'changes',
+    number: '10',
+    title: 'Changes to These Terms',
+    paragraphs: [
+      'These Terms of Service may be revised as the website demonstration evolves. Updated terms will be published on this page with a revised date.',
+      'Your continued use of the website after updated terms are published constitutes acknowledgement of the revised terms, to the extent permitted by applicable law.'
+    ]
+  },
+  {
+    id: 'contact',
+    number: '11',
+    title: 'Project Information',
+    paragraphs: [
+      'Nexora is a Creative Lab product concept and website demonstration.',
+      'This page does not establish a dedicated customer-support, legal-notice, or dispute-resolution service. Refer to the publicly available project resources for information about the project.'
+    ]
+  }
+];
+
+const updatedDate = 'November 29, 2026';
+---
+
+<BaseLayout
+  title="Terms of Service | Nexora"
+  description="Review the terms and conditions applicable to the Nexora website demonstration."
+>
+  <div class="terms-page">
+    <Container>
+      <div class="terms-shell">
+
+        <header class="terms-hero">
+          <div class="terms-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>LEGAL INFORMATION</span>
+          </div>
+
+          <h1>Terms of <span>Service.</span></h1>
+
+          <p class="terms-intro">
+            Clear expectations create better experiences. These terms explain
+            the conditions that apply when you access the Nexora website demonstration.
+          </p>
+
+          <div class="terms-meta">
+            <span class="meta-item">
+              <span class="meta-dot"></span>
+              Website demonstration terms
+            </span>
+            <span class="meta-divider"></span>
+            <span class="meta-item">
+              <span class="meta-icon" aria-hidden="true">↻</span>
+              Last updated: {updatedDate}
+            </span>
+          </div>
+        </header>
+
+        <section class="terms-notice" aria-labelledby="notice-title">
+          <div class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 20 7.5V16.5L12 21 4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 8V12.5M12 16H12.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="notice-content">
+            <span class="notice-label">IMPORTANT INFORMATION</span>
+            <h2 id="notice-title">Nexora is a concept, not an operational service.</h2>
+            <p>
+              These terms apply to the Nexora website demonstration only.
+              There is currently no live Discord bot, production dashboard,
+              account system, or backend service available through this project.
+            </p>
+          </div>
+        </section>
+
+        <nav class="terms-toc" aria-label="Terms of Service contents">
+          <div class="toc-heading">
+            <span class="toc-label">ON THIS PAGE</span>
+            <span class="toc-caption">Jump to a section</span>
+          </div>
+
+          <div class="toc-links">
+            {sections.map((section) => (
+              <a href={`#${section.id}`} class="toc-link">
+                <span class="toc-number">{section.number}</span>
+                <span>{section.title}</span>
+                <span class="toc-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div class="terms-document">
+          <div class="document-heading">
+            <span class="document-kicker">THE DETAILS</span>
+            <p>
+              Please review the following sections to understand the scope
+              and conditions of this website demonstration.
+            </p>
+          </div>
+
+          <div class="terms-sections">
+            {sections.map((section) => (
+              <section
+                class="terms-section"
+                id={section.id}
+                aria-labelledby={`${section.id}-title`}
+              >
+                <div class="section-number">{section.number}</div>
+
+                <div class="section-body">
+                  <div class="section-heading">
+                    <span class="section-overline">SECTION {section.number}</span>
+                    <h2 id={`${section.id}-title`}>{section.title}</h2>
+                  </div>
+
+                  <div class="section-copy">
+                    {section.paragraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+
+        <aside class="terms-footer-card">
+          <div class="footer-card-brand">
+            <span class="footer-monogram">N</span>
+            <div>
+              <span class="footer-card-eyebrow">NEXORA</span>
+              <h2>One bot. Complete community control.</h2>
+            </div>
+          </div>
+
+          <p>
+            A Creative Lab product concept and website demonstration.
+            The features shown represent a proposed product experience.
+          </p>
+
+          <a href="/privacy/" class="terms-privacy-link">
+            Read our Privacy Policy <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+
+      </div>
+    </Container>
+  </div>
+</BaseLayout>
+
+<style>
+  .terms-page {
+    padding: 76px 0 104px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.09), transparent 38%),
+      var(--color-midnight);
+  }
+
+  .terms-shell {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+
+  .terms-hero {
+    max-width: 760px;
+    margin-bottom: 38px;
+  }
+
+  .terms-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--color-violet);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .eyebrow-line {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-violet);
+  }
+
+  .terms-hero h1 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+  }
+
+  .terms-hero h1 span {
+    color: var(--color-violet);
+  }
+
+  .terms-intro {
+    max-width: 620px;
+    margin: 20px 0 24px;
+    color: var(--color-text-secondary);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .terms-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+  }
+
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meta-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+  }
+
+  .meta-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--color-border);
+  }
+
+  .meta-icon {
+    color: var(--color-violet);
+    font-size: 15px;
+  }
+
+  /* Important notice */
+
+  .terms-notice {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 24px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius-xl);
+    background:
+      linear-gradient(115deg, rgba(139, 92, 246, 0.09), transparent 65%),
+      var(--color-deep-slate);
+  }
+
+  .notice-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: var(--radius-md);
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--color-violet);
+  }
+
+  .notice-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .notice-label {
+    display: block;
+    margin: 1px 0 7px;
+    color: var(--color-violet);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+  }
+
+  .notice-content h2 {
+    margin: 0 0 8px;
+    color: var(--color-text-primary);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .notice-content p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* Table of contents */
+
+  .terms-toc {
+    padding: 25px;
+    margin-bottom: 64px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: rgba(17, 26, 46, 0.82);
+  }
+
+  .toc-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 19px;
+  }
+
+  .toc-label,
+  .document-kicker {
+    color: var(--color-text-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+  }
+
+  .toc-caption {
+    color: var(--color-text-muted);
+    font-size: 11px;
+  }
+
+  .toc-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .toc-link {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+      background var(--duration-fast) var(--easing-standard),
+      border-color var(--duration-fast) var(--easing-standard),
+      color var(--duration-fast) var(--easing-standard);
+  }
+
+  .toc-link:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+  }
+
+  .toc-number {
+    display: grid;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 7px;
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--color-violet);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .toc-arrow {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--easing-standard);
+  }
+
+  .toc-link:hover .toc-arrow,
+  .toc-link:focus-visible .toc-arrow {
+    opacity: 1;
+  }
+
+  /* Document */
+
+  .terms-document {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .document-heading {
+    padding-bottom: 24px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .document-kicker {
+    color: var(--color-violet);
+  }
+
+  .document-heading p {
+    margin: 10px 0 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .terms-section {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 20px;
+    padding: 34px 0 36px;
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: 32px;
+  }
+
+  .section-number {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--color-violet);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .section-overline {
+    display: block;
+    margin: 2px 0 8px;
+    color: var(--color-text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+  }
+
+  .section-copy {
+    display: grid;
+    gap: 13px;
+    margin-top: 15px;
+  }
+
+  .section-copy p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  /* Closing panel */
+
+  .terms-footer-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    margin-top: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(59, 130, 246, 0.12), transparent 50%),
+      var(--color-deep-slate);
+  }
+
+  .footer-card-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-monogram {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.13);
+    color: var(--color-violet);
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .footer-card-eyebrow {
+    color: var(--color-violet);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+  }
+
+  .footer-card-brand h2 {
+    margin: 4px 0 0;
+    color: var(--color-text-primary);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .terms-footer-card > p {
+    max-width: 650px;
+    margin: 18px 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .terms-privacy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--easing-standard);
+  }
+
+  .terms-privacy-link:hover {
+    color: var(--color-violet);
+  }
+
+  /* Accessibility */
+
+  .toc-link:focus-visible,
+  .terms-privacy-link:focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-link,
+    .toc-arrow,
+    .terms-privacy-link {
+      transition: none;
+    }
+  }
+
+  /* Responsive */
+
+  @media (max-width: 768px) {
+    .terms-page {
+      padding: 56px 0 76px;
+    }
+
+    .terms-toc {
+      margin-bottom: 48px;
+    }
+
+    .terms-section {
+      padding: 29px 0 31px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .terms-page {
+      padding: 42px 0 64px;
+    }
+
+    .terms-hero {
+      margin-bottom: 28px;
+    }
+
+    .terms-hero h1 {
+      font-size: 43px;
+    }
+
+    .terms-intro {
+      margin: 15px 0 20px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .terms-meta {
+      gap: 9px;
+      font-size: 11px;
+    }
+
+    .terms-notice {
+      gap: 13px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .notice-icon {
+      flex-basis: 36px;
+      width: 36px;
+      height: 36px;
+    }
+
+    .notice-content h2 {
+      font-size: 14px;
+    }
+
+    .notice-content p {
+      font-size: 12px;
+    }
+
+    .terms-toc {
+      padding: 19px;
+      margin-bottom: 42px;
+    }
+
+    .toc-links {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .toc-link {
+      padding: 9px 8px;
+    }
+
+    .terms-section {
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 13px;
+      padding: 25px 0 27px;
+    }
+
+    .section-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 18px;
+    }
+
+    .section-copy {
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .section-copy p {
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .terms-footer-card {
+      padding: 21px;
+      margin-top: 32px;
+    }
+
+    .footer-card-brand h2 {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .terms-hero h1 {
+      font-size: 38px;
+    }
+
+    .meta-divider {
+      display: none;
+    }
+
+    .terms-notice {
+      flex-direction: column;
+    }
+
+    .terms-section {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>
