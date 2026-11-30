@@ -21,7 +21,7 @@ body {
 
 /* Text selection */
 ::selection {
-  background-color: var(--color-violet);
+  background-color: var(--color-violet-hover);
   color: var(--color-text-inverse);
 }
 
@@ -66,14 +66,14 @@ body {
   z-index: var(--z-tooltip);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  background: var(--color-violet);
+  background: var(--color-violet-hover);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
   transform: translateY(-200%);
   transition: transform var(--duration-fast) var(--easing-standard);
 }
 
-.skip-link:focus {
+.skip-link:focus-visible {
   transform: translateY(0);
 }
 

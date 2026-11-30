@@ -212,7 +212,7 @@ const totalQuestions = faqGroups.reduce(
   }
 
   .faq-eyebrow {
-    color: var(--color-violet);
+    color: var(--color-violet-text);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
     letter-spacing: 0.12em;
@@ -330,6 +330,7 @@ const totalQuestions = faqGroups.reduce(
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+    min-height: 44px;
     padding: var(--space-4);
     color: var(--color-text-primary);
     font-size: var(--font-size-base);
@@ -374,7 +375,7 @@ const totalQuestions = faqGroups.reduce(
   }
 
   .faq-answer {
-    padding: 0 var(--space-4) var(--space-4);
+    padding: var(--space-4) var(--space-4);
   }
 
   .faq-answer p {
@@ -413,7 +414,7 @@ const totalQuestions = faqGroups.reduce(
     flex: 0 0 auto;
     align-items: center;
     gap: var(--space-2);
-    color: var(--color-violet);
+    color: var(--color-violet-text);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
   }
@@ -481,6 +482,15 @@ const totalQuestions = faqGroups.reduce(
 
     .faq-answer {
       padding: 0 var(--space-4) var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item,
+    .faq-toggle::before,
+    .faq-toggle::after,
+    .faq-categories a {
+      transition: none;
     }
   }
 </style>

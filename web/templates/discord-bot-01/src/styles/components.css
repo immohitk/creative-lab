@@ -34,12 +34,16 @@
 }
 
 .button-primary {
-  background: var(--gradient-brand);
+  background: linear-gradient(
+    135deg,
+    var(--color-violet-hover),
+    var(--color-blue-hover)
+  );
   color: var(--color-text-primary);
 }
 
 .button-primary:hover:not(:disabled) {
-  filter: brightness(1.1);
+  background: var(--color-blue-hover);
 }
 
 .button-secondary {
@@ -108,11 +112,10 @@
   color: var(--color-text-muted);
 }
 
-.input:focus,
-.textarea:focus,
-.select:focus {
+.input:focus-visible,
+.textarea:focus-visible,
+.select:focus-visible {
   border-color: var(--color-violet);
-  outline: none;
 }
 
 .input:disabled,

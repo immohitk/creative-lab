@@ -261,7 +261,11 @@ const commands = [
         </span>
       </div>
 
-      <div class="commands-filters" aria-label="Filter commands by category">
+      <div
+        class="commands-filters"
+        role="group"
+        aria-label="Filter commands by category"
+      >
         {categories.map((category, index) => (
           <button
             type="button"
@@ -383,6 +387,13 @@ const commands = [
     Nexora is a fictional product concept. These command specifications
     are illustrative and are not executable Discord bot commands.
   </p>
+
+  <p
+    class="sr-only"
+    id="copy-status"
+    role="status"
+    aria-live="polite"
+  ></p>
 </BaseLayout>
 
 <script>
@@ -495,6 +506,7 @@ const commands = [
 
       return fallbackCopyText(text);
     }
+    const copyStatus = document.querySelector<HTMLElement>('#copy-status');
 
     const copyButtons = document.querySelectorAll<HTMLButtonElement>(
       '.command-copy'
@@ -518,7 +530,10 @@ const commands = [
           label.textContent = 'Copied!';
           button.classList.add('is-copied');
           button.setAttribute('aria-label', 'Command syntax copied');
-          button.disabled = true;
+
+          if (copyStatus) {
+            copyStatus.textContent = 'Command syntax copied successfully.';
+          }
 
           window.setTimeout(() => {
             label.textContent = originalLabel;
@@ -527,7 +542,6 @@ const commands = [
               'aria-label',
               `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
             );
-            button.disabled = false;
           }, 1800);
         } else {
           label.textContent = 'Failed';
@@ -535,6 +549,10 @@ const commands = [
             'aria-label',
             'Unable to copy command syntax'
           );
+
+          if (copyStatus) {
+            copyStatus.textContent = 'Unable to copy command syntax.';
+          }
 
           window.setTimeout(() => {
             label.textContent = originalLabel;
