@@ -458,52 +458,92 @@ const commands = [
     });
   });
 
-  const copyButtons = document.querySelectorAll<HTMLButtonElement>(
-    '.command-copy'
-  );
+    function fallbackCopyText(text: string): boolean {
+      const textArea = document.createElement('textarea');
 
-  copyButtons.forEach((button) => {
-    button.addEventListener('click', async () => {
-      const textToCopy = button.dataset.copy;
+      textArea.value = text;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      textArea.style.pointerEvents = 'none';
 
-      if (!textToCopy) return;
+      document.body.appendChild(textArea);
+      textArea.select();
 
-      const label = button.querySelector('span');
-
-      if (!label) return;
-
-      const originalLabel = 'Copy';
+      let successful = false;
 
       try {
-        await navigator.clipboard.writeText(textToCopy);
-
-        label.textContent = 'Copied!';
-        button.classList.add('is-copied');
-        button.setAttribute('aria-label', 'Command syntax copied');
-
-        button.disabled = true;
-
-        window.setTimeout(() => {
-          label.textContent = originalLabel;
-          button.classList.remove('is-copied');
-          button.setAttribute(
-            'aria-label',
-            `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
-          );
-          button.disabled = false;
-        }, 1800);
+        successful = document.execCommand('copy');
       } catch {
-        label.textContent = 'Failed';
-        button.setAttribute('aria-label', 'Unable to copy command syntax');
+        successful = false;
+      } finally {
+        textArea.remove();
+      }
 
-        window.setTimeout(() => {
-          label.textContent = originalLabel;
+      return successful;
+    }
+
+    async function copyText(text: string): Promise<boolean> {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {
+        // Try the legacy clipboard fallback.
+      }
+
+      return fallbackCopyText(text);
+    }
+
+    const copyButtons = document.querySelectorAll<HTMLButtonElement>(
+      '.command-copy'
+    );
+
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        const textToCopy = button.dataset.copy;
+
+        if (!textToCopy) return;
+
+        const label = button.querySelector('span');
+
+        if (!label) return;
+
+        const originalLabel = 'Copy';
+
+        const successful = await copyText(textToCopy);
+
+        if (successful) {
+          label.textContent = 'Copied!';
+          button.classList.add('is-copied');
+          button.setAttribute('aria-label', 'Command syntax copied');
+          button.disabled = true;
+
+          window.setTimeout(() => {
+            label.textContent = originalLabel;
+            button.classList.remove('is-copied');
+            button.setAttribute(
+              'aria-label',
+              `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
+            );
+            button.disabled = false;
+          }, 1800);
+        } else {
+          label.textContent = 'Failed';
           button.setAttribute(
             'aria-label',
-            `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
+            'Unable to copy command syntax'
           );
-        }, 1800);
-      }
+
+          window.setTimeout(() => {
+            label.textContent = originalLabel;
+            button.setAttribute(
+              'aria-label',
+              `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
+            );
+          }, 1800);
+        }
+      });
     });
-  });
-</script>
+  </script>

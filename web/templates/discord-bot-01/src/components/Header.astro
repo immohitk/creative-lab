@@ -8,6 +8,8 @@ const navigation = [
   { label: 'Documentation', href: '/docs/' },
   { label: 'FAQ', href: '/faq/' },
 ];
+
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
@@ -36,7 +38,11 @@ const navigation = [
       <ul class="navigation-list">
         {navigation.map((item) => (
           <li>
-            <a class="navigation-link" href={item.href}>
+            <a
+              class="navigation-link"
+              href={item.href}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
               {item.label}
             </a>
           </li>
