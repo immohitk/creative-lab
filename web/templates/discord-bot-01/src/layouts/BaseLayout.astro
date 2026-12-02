@@ -1,3 +1,4 @@
+
 ---
 import '../styles/main.css';
 
@@ -7,11 +8,13 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  canonicalURL?: string;
 }
 
 const {
   title = 'Nexora - One bot. Complete community control.',
   description = 'Nexora is a multipurpose Discord bot concept for community management.',
+  canonicalURL,
 } = Astro.props;
 ---
 
@@ -20,9 +23,26 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Primary SEO -->
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1020" />
-    <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexora" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Canonical URL: only when explicitly provided -->
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
   </head>
 
   <body>
@@ -35,6 +55,7 @@ const {
     </main>
 
     <Footer />
+
     <script>
       import '../scripts/navigation';
     </script>

@@ -540,7 +540,7 @@ const commands = [
             button.classList.remove('is-copied');
             button.setAttribute(
               'aria-label',
-              `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
+              `Copy ${button.closest<HTMLElement>('.command-card')?.dataset.command} usage syntax`
             );
           }, 1800);
         } else {
@@ -558,7 +558,7 @@ const commands = [
             label.textContent = originalLabel;
             button.setAttribute(
               'aria-label',
-              `Copy ${button.closest('.command-card')?.dataset.command} usage syntax`
+              `Copy ${button.closest<HTMLElement>('.command-card')?.dataset.command} usage syntax`
             );
           }, 1800);
         }
