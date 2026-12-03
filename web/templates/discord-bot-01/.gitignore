@@ -13,3 +13,8 @@
 /docs/
 *.md
 !/README.md
+
+# Playwright test artifacts
+/test-results/
+/playwright-report/
+/playwright/.cache/
